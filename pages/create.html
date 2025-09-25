@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo từ vựng - Vocabulary Flashcards</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Vocabulary App">
+    <link rel="apple-touch-icon" href="../icon-192.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+    <!-- Sparkle Elements -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>➕ Tạo từ vựng</h1>
+            <p>Thêm và quản lý từ vựng của bạn</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+                        <a href="../index.html" class="nav-tab">🏠 Trang chủ</a>
+            <a href="create.html" class="nav-tab active">➕ Tạo từ</a>
+            <a href="study.html" class="nav-tab">📖 Học</a>
+            <a href="quiz.html" class="nav-tab">🧠 Quiz</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="fade-in">
+                <!-- Statistics Bar -->
+                <div class="card" style="margin-bottom: 30px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; gap: 30px; align-items: center;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;" id="totalWords">0</div>
+                                <div style="font-size: 0.8rem; color: #666;">Tổng từ</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #4facfe;" id="studiedWords">0</div>
+                                <div style="font-size: 0.8rem; color: #666;">Đã học</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-secondary" id="exportBtn">📤 Xuất</button>
+                            <button class="btn btn-secondary" id="importBtn">📥 Nhập</button>
+                            <button class="btn btn-danger" id="clearAllBtn">🗑️ Xóa tất cả</button>
+                        </div>
+                    </div>
+                    <input type="file" id="importInput" accept=".json" style="display: none;">
+                </div>
+
+                <!-- Add Word Form -->
+                <div class="card" style="margin-bottom: 30px;">
+                    <div class="card-header">
+                        <h3 class="card-title">Thêm từ vựng mới</h3>
+                    </div>
+                    <form id="addWordForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group">
+                                <label class="form-label" for="wordInput">Từ vựng *</label>
+                                <input type="text" id="wordInput" class="form-input" placeholder="Nhập từ vựng..." required autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="meaningInput">Nghĩa *</label>
+                                <input type="text" id="meaningInput" class="form-input" placeholder="Nhập nghĩa..." required autocomplete="off">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <button type="submit" class="btn btn-primary">Thêm từ</button>
+                            <div style="font-size: 0.9rem; color: #666;">
+                                <strong>Mẹo:</strong> Nhấn Enter để thêm nhanh
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="card" style="margin-bottom: 20px;">
+                    <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 250px;">
+                            <input type="text" id="searchInput" class="form-input" placeholder="🔍 Tìm kiếm từ vựng..." style="margin: 0;">
+                        </div>
+                        <div style="font-size: 0.9rem; color: #666;">
+                            <span id="displayCount">0</span> từ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vocabulary List -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📝 Danh sách từ vựng</h3>
+                    </div>
+                    <div id="vocabularyList" class="vocab-list">
+                        <!-- Vocabulary items will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../src/js/app.js"></script>
+    <script src="../src/js/create.js"></script>
+</body>
+</html>

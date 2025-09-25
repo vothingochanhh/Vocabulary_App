@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học từ vựng - Vocabulary Flashcards</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Vocabulary App">
+    <link rel="apple-touch-icon" href="../icon-192.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+    <!-- Sparkle Elements -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📖 Học từ vựng</h1>
+            <p>Học từ vựng thông qua thẻ ghi nhớ</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+                        <a href="../index.html" class="nav-tab">🏠 Trang chủ</a>
+            <a href="create.html" class="nav-tab">➕ Tạo từ</a>
+            <a href="study.html" class="nav-tab active">📖 Học</a>
+            <a href="quiz.html" class="nav-tab">🧠 Quiz</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="fade-in">
+                <!-- Statistics and Controls -->
+                <div class="card" style="margin-bottom: 30px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                        <div style="display: flex; gap: 30px; align-items: center;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #667eea;" id="totalWords">0</div>
+                                <div style="font-size: 0.8rem; color: #666;">Tổng từ</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #4facfe;" id="selectedWords">0</div>
+                                <div style="font-size: 0.8rem; color: #666;">Đã chọn</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #28a745;" id="studiedWords">0</div>
+                                <div style="font-size: 0.8rem; color: #666;">Đã học</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" id="shuffleBtn">🔀 Trộn</button>
+                            <button class="btn btn-secondary" id="autoPlayBtn">▶️ Tự động</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px; align-items: start;">
+                    <!-- Study Card Area -->
+                    <div>
+                        <!-- Study Mode Selection -->
+                        <div class="card" style="margin-bottom: 20px;">
+                            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                                <button class="btn btn-secondary study-mode-btn active" id="studyAllBtn">Tất cả từ</button>
+                                <button class="btn btn-secondary study-mode-btn" id="studySelectedBtn">Từ đã chọn</button>
+                                <button class="btn btn-secondary study-mode-btn" id="studyUnstudiedBtn">Từ chưa học</button>
+                            </div>
+                        </div>
+
+                        <!-- Study Card -->
+                        <div class="study-card" id="studyCard">
+                            <div class="study-card-inner">
+                                <div class="study-card-front">
+                                    <div>
+                                        <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 15px;">MẶT TRƯỚC</div>
+                                        <div id="studyWord" style="font-size: 2rem; font-weight: bold;">Nhấp để bắt đầu</div>
+                                        <div style="font-size: 0.8rem; opacity: 0.8; margin-top: 20px;">👆 Nhấp để lật thẻ</div>
+                                    </div>
+                                </div>
+                                <div class="study-card-back">
+                                    <div>
+                                        <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 15px;">MẶT SAU</div>
+                                        <div id="studyMeaning" style="font-size: 1.5rem; font-weight: bold;">Nghĩa sẽ hiện ở đây</div>
+                                        <div style="font-size: 0.8rem; opacity: 0.8; margin-top: 20px;">👆 Nhấp để lật lại</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Controls -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                            <button class="btn btn-secondary" id="prevBtn" disabled>← Trước</button>
+                            <div style="text-align: center;">
+                                <div id="studyProgress" style="font-weight: bold; color: #667eea; margin-bottom: 5px;">0 / 0</div>
+                                <div style="font-size: 0.8rem; color: #666;">
+                                    <strong>Phím tắt:</strong> ← → (điều hướng), Space (lật thẻ)
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" id="nextBtn" disabled>Sau →</button>
+                        </div>
+                    </div>
+
+                    <!-- Word Selection Sidebar -->
+                    <div>
+                        <!-- Selection Controls -->
+                        <div class="card" style="margin-bottom: 20px;">
+                            <div class="card-header">
+                                <h4 class="card-title" style="font-size: 1.1rem;">Chọn từ để học</h4>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <button class="btn btn-success" id="selectAllBtn" style="flex: 1;">Chọn tất cả</button>
+                                <button class="btn btn-secondary" id="clearSelectionBtn" style="flex: 1;">Bỏ chọn</button>
+                            </div>
+                            <input type="text" id="searchInput" class="form-input" placeholder="🔍 Tìm từ..." style="margin: 0;">
+                        </div>
+
+                        <!-- Word List -->
+                        <div class="card" style="max-height: 500px; overflow-y: auto;">
+                            <div class="card-header">
+                                <h4 class="card-title" style="font-size: 1rem;">📝 Danh sách từ</h4>
+                            </div>
+                            <div id="wordList" class="vocab-list">
+                                <!-- Word list will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study Tips -->
+                <div class="card" style="margin-top: 30px;">
+                    <div class="card-header">
+                        <h4 class="card-title">💡 Mẹo học hiệu quả</h4>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div>
+                            <h5 style="color: #667eea; margin-bottom: 10px;">🔄 Lặp lại có khoảng cách</h5>
+                            <p style="font-size: 0.9rem; color: #666;">Học lại những từ đã học sau vài ngày để ghi nhớ lâu dài.</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #667eea; margin-bottom: 10px;">🎯 Tập trung từng nhóm nhỏ</h5>
+                            <p style="font-size: 0.9rem; color: #666;">Học 10-15 từ mỗi lần thay vì học quá nhiều cùng lúc.</p>
+                        </div>
+                        <div>
+                            <h5 style="color: #667eea; margin-bottom: 10px;">📝 Tạo câu ví dụ</h5>
+                            <p style="font-size: 0.9rem; color: #666;">Nghĩ ra câu ví dụ với từ vựng để hiểu rõ cách sử dụng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../src/js/app.js"></script>
+    <script src="../src/js/study.js"></script>
+</body>
+</html>

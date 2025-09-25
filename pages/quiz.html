@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz từ vựng - Vocabulary Flashcards</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Vocabulary App">
+    <link rel="apple-touch-icon" href="../icon-192.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../src/css/style.css">
+</head>
+<body>
+    <!-- Sparkle Elements -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🧠 Quiz từ vựng</h1>
+            <p>Kiểm tra khả năng ghi nhớ của bạn</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+                        <a href="../index.html" class="nav-tab">🏠 Trang chủ</a>
+            <a href="create.html" class="nav-tab">➕ Tạo từ</a>
+            <a href="study.html" class="nav-tab">📖 Học</a>
+            <a href="quiz.html" class="nav-tab active">🧠 Quiz</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            
+            <!-- Quiz Setup Screen -->
+            <div id="quizSetup">
+                <div class="fade-in">
+                    <!-- Statistics -->
+                    <div class="card" style="margin-bottom: 30px;">
+                        <div style="display: flex; justify-content: space-around; align-items: center; text-align: center;">
+                            <div>
+                                <div style="font-size: 2rem; font-weight: bold; color: #667eea;" id="totalWordsCount">0</div>
+                                <div style="font-size: 0.9rem; color: #666;">Tổng từ vựng</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; font-weight: bold; color: #28a745;" id="quizHistoryCount">0</div>
+                                <div style="font-size: 0.9rem; color: #666;">Quiz đã làm</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; font-weight: bold; color: #fd7e14;" id="averageScore">0%</div>
+                                <div style="font-size: 0.9rem; color: #666;">Điểm trung bình</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 300px; gap: 30px; align-items: start;">
+                        <!-- Word Selection Area -->
+                        <div>
+                            <!-- Selection Controls -->
+                            <div class="card" style="margin-bottom: 20px;">
+                                <div class="card-header">
+                                    <h3 class="card-title">Chọn từ vựng để tạo quiz</h3>
+                                    <p class="card-subtitle">Chọn ít nhất 2 từ để bắt đầu quiz</p>
+                                </div>
+                                <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                                    <button class="btn btn-success" id="selectAllWords">Chọn tất cả</button>
+                                    <button class="btn btn-secondary" id="clearAllWords">Bỏ chọn tất cả</button>
+                                    <div style="margin-left: auto; font-weight: bold; color: #667eea;">
+                                        Đã chọn: <span id="selectedCount">0</span> từ
+                                    </div>
+                                </div>
+                                <input type="text" id="searchWords" class="form-input" placeholder="🔍 Tìm kiếm từ vựng..." style="margin: 0;">
+                            </div>
+
+                            <!-- Word List -->
+                            <div class="card">
+                                <div id="wordSelectionList" class="vocab-list" style="max-height: 400px; overflow-y: auto;">
+                                    <!-- Word selection list will be rendered here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Info Sidebar -->
+                        <div>
+                            <!-- Start Quiz Card -->
+                            <div class="card" style="text-align: center; margin-bottom: 20px;">
+                                <div style="font-size: 3rem; margin-bottom: 15px;">🎯</div>
+                                <h3 style="margin-bottom: 15px; color: #333;">Sẵn sàng làm quiz?</h3>
+                                <button class="btn btn-primary" id="startQuizBtn" disabled style="width: 100%; padding: 15px;">
+                                    Chọn từ để bắt đầu
+                                </button>
+                            </div>
+
+                            <!-- Quiz Rules -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4 class="card-title">📋 Luật chơi</h4>
+                                </div>
+                                <ul style="margin: 15px 0; padding-left: 20px; color: #666; font-size: 0.9rem;">
+                                    <li>Mỗi câu hỏi có 4 lựa chọn</li>
+                                    <li>Chỉ có 1 đáp án đúng</li>
+                                    <li>Tự động chuyển câu sau 2 giây</li>
+                                    <li>Không thể quay lại câu đã trả lời</li>
+                                    <li>Xem kết quả chi tiết sau khi hoàn thành</li>
+                                </ul>
+                                <button class="btn btn-secondary" id="viewHistoryBtn" style="width: 100%;">
+                                    📊 Xem lịch sử
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Active Screen -->
+            <div id="quizActive" style="display: none;">
+                <div class="quiz-container fade-in">
+                    <!-- Progress Bar -->
+                    <div style="background: #f8f9fa; height: 8px; border-radius: 4px; margin-bottom: 30px; overflow: hidden;">
+                        <div id="progressBar" style="background: linear-gradient(135deg, #667eea, #764ba2); height: 100%; width: 0%; transition: width 0.3s ease;"></div>
+                    </div>
+
+                    <!-- Quiz Info -->
+                    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+                        <div id="quizProgress" style="font-weight: bold; color: #667eea;">Câu 1 / 10</div>
+                        <div id="currentScore" style="font-weight: bold; color: #28a745;">Điểm: 0/0</div>
+                    </div>
+
+                    <!-- Question -->
+                    <div class="quiz-question">
+                        <div style="font-size: 1rem; opacity: 0.8; margin-bottom: 10px;">NGHĨA CỦA TỪ SAU LÀ GÌ?</div>
+                        <h3 id="currentQuestion">Loading...</h3>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="quiz-options" id="quizOptions">
+                        <!-- Quiz options will be rendered here -->
+                    </div>
+
+                    <!-- Navigation -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px;">
+                        <button class="btn btn-secondary" id="prevQuestionBtn" disabled>← Câu trước</button>
+                        <div style="display: flex; gap: 15px;">
+                            <button class="btn btn-primary" id="nextQuestionBtn" style="display: none;">Câu sau →</button>
+                            <button class="btn btn-success" id="finishQuizBtn" style="display: none;">🏁 Hoàn thành</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen -->
+            <div id="quizResults" style="display: none;">
+                <div class="fade-in" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <!-- Score Display -->
+                    <div class="card" style="margin-bottom: 30px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+                        <h2 style="color: #333; margin-bottom: 20px;">Quiz hoàn thành!</h2>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                            <div>
+                                <div style="font-size: 2.5rem; font-weight: bold; color: #667eea;" id="finalScore">0/0</div>
+                                <div style="color: #666;">Điểm số</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 2.5rem; font-weight: bold;" id="scorePercentage">0%</div>
+                                <div style="color: #666;">Phần trăm</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 2.5rem; font-weight: bold; color: #28a745;" id="quizTime">0s</div>
+                                <div style="color: #666;">Thời gian</div>
+                            </div>
+                        </div>
+
+                        <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 30px;" id="scoreGrade">Tốt!</div>
+
+                        <!-- Action Buttons -->
+                        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                            <button class="btn btn-primary" id="newQuizBtn">🔄 Quiz mới</button>
+                            <button class="btn btn-secondary" id="reviewBtn">📋 Xem chi tiết</button>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Answers (Hidden by default) -->
+                    <div id="detailedAnswers" style="display: none; text-align: left;">
+                        <!-- Detailed answers will be rendered here -->
+                    </div>
+
+                    <!-- Motivational Message -->
+                    <div class="card">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">💪 Tiếp tục cố gắng!</h4>
+                        <p style="color: #666; margin-bottom: 15px;">
+                            Hãy tiếp tục học và luyện tập để cải thiện khả năng ghi nhớ từ vựng của bạn.
+                        </p>
+                        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                            <a href="study.html" class="btn btn-success">📖 Tiếp tục học</a>
+                            <a href="create.html" class="btn btn-secondary">➕ Thêm từ mới</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../src/js/app.js"></script>
+    <script src="../src/js/quiz.js"></script>
+</body>
+</html>

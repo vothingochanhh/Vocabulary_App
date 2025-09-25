@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Flashcards - Trang chủ</title>
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Vocabulary App">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 Vocabulary Flashcards</h1>
+            <p>Học từ vựng thông minh với thẻ ghi nhớ</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <a href="index.html" class="nav-tab active">🏠 Trang chủ</a>
+            <a href="pages/create.html" class="nav-tab">➕ Tạo từ</a>
+            <a href="pages/study.html" class="nav-tab">📖 Học</a>
+            <a href="pages/quiz.html" class="nav-tab">🧠 Quiz</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="fade-in">
+                <!-- Welcome Section -->
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">🎯</div>
+                    <h2 style="color: #333; margin-bottom: 15px;">Chào mừng đến với Vocabulary Flashcards!</h2>
+                    <p style="color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                        Ứng dụng học từ vựng hiệu quả với 3 chức năng chính: Tạo từ vựng, Học thông qua thẻ ghi nhớ, và
+                        Kiểm tra với Quiz.
+                    </p>
+                </div>
+
+                <!-- Feature Cards -->
+                <div class="feature-grid">
+                    <div class="feature-card" onclick="window.location.href='pages/create.html'">
+                        <div class="feature-icon">➕</div>
+                        <h3>Tạo từ vựng</h3>
+                        <p>Thêm từ mới, chỉnh sửa và quản lý bộ từ vựng của bạn</p>
+                        <span class="feature-arrow">→</span>
+                    </div>
+
+                    <div class="feature-card" onclick="window.location.href='pages/study.html'">
+                        <div class="feature-icon">📖</div>
+                        <h3>Học với Flashcards</h3>
+                        <p>Học từ vựng hiệu quả với thẻ ghi nhớ 3D tương tác</p>
+                        <span class="feature-arrow">→</span>
+                    </div>
+
+                    <div class="feature-card" onclick="window.location.href='pages/quiz.html'">
+                        <div class="feature-icon">🧠</div>
+                        <h3>Kiểm tra Quiz</h3>
+                        <p>Đánh giá kiến thức với các câu hỏi trắc nghiệm</p>
+                        <span class="feature-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-section">
+                    <h3>📊 Thống kê học tập</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalWords">0</div>
+                            <div class="stat-label">Tổng từ vựng</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="studiedWords">0</div>
+                            <div class="stat-label">Đã học</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="quizCount">0</div>
+                            <div class="stat-label">Bài quiz</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="averageScore">0%</div>
+                            <div class="stat-label">Điểm TB</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-section">
+                    <h3>🕒 Hoạt động gần đây</h3>
+                    <div id="recentActivity" class="recent-list">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="actions-section">
+                    <h3>⚡ Thao tác nhanh</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="window.location.href='pages/create.html'">
+                            <span class="action-icon">➕</span>
+                            Thêm từ mới
+                        </button>
+                        <button class="action-btn" onclick="window.location.href='pages/study.html'">
+                            <span class="action-icon">🚀</span>
+                            Bắt đầu học
+                        </button>
+                        <button class="action-btn" onclick="window.location.href='pages/quiz.html'">
+                            <span class="action-icon">🎯</span>
+                            Làm quiz
+                        </button>
+                        <button class="action-btn" onclick="showShortcuts()">
+                            <span class="action-icon">⌨️</span>
+                            Phím tắt
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Import/Export -->
+                <div class="import-export-section">
+                    <h3>💾 Sao lưu dữ liệu</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn secondary" onclick="exportData()">
+                            <span class="action-icon">📤</span>
+                            Xuất dữ liệu
+                        </button>
+                        <button class="action-btn secondary" onclick="document.getElementById('importFile').click()">
+                            <span class="action-icon">📥</span>
+                            Nhập dữ liệu
+                        </button>
+                        <input type="file" id="importFile" accept=".json" style="display: none" onchange="importData(event)">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Vocabulary Flashcards - Học từ vựng thông minh</p>
+            <div class="footer-links">
+                <button onclick="showAbout()">Giới thiệu</button>
+                <button onclick="showShortcuts()">Phím tắt</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Shortcuts Modal -->
+    <div id="shortcutsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('shortcutsModal')">&times;</span>
+            <h2>⌨️ Phím tắt</h2>
+            <div class="shortcuts-grid">
+                <div class="shortcut-item">
+                    <kbd>Ctrl</kbd> + <kbd>/</kbd>
+                    <span>Hiển thị phím tắt</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>Escape</kbd>
+                    <span>Đóng modal</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>Space</kbd>
+                    <span>Lật thẻ (trang Study)</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>←</kbd> / <kbd>→</kbd>
+                    <span>Chuyển thẻ</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('aboutModal')">&times;</span>
+            <h2>📚 Giới thiệu</h2>
+            <p>
+                <strong>Vocabulary Flashcards</strong> là ứng dụng Progressive Web App (PWA) giúp bạn học từ vựng hiệu quả.
+            </p>
+            <h3>Tính năng:</h3>
+            <ul>
+                <li>✅ Tạo và quản lý từ vựng</li>
+                <li>📖 Học với thẻ flashcard 3D</li>
+                <li>🧠 Kiểm tra kiến thức với quiz</li>
+                <li>📊 Theo dõi tiến độ học tập</li>
+                <li>💾 Sao lưu và khôi phục dữ liệu</li>
+                <li>📱 Hoạt động offline</li>
+            </ul>
+            <p>Phiên bản: <strong>2.0</strong></p>
+        </div>
+    </div>
+
+    <!-- PWA Install Prompt -->
+    <div id="installPrompt" class="install-prompt" style="display: none;">
+        <div class="install-content">
+            <span class="install-icon">📱</span>
+            <div class="install-text">
+                <h4>Cài đặt ứng dụng</h4>
+                <p>Thêm vào màn hình chính để truy cập nhanh</p>
+            </div>
+            <button id="installButton" class="install-btn">Cài đặt</button>
+            <button onclick="document.getElementById('installPrompt').style.display='none'" class="close-install">✕</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="src/js/app.js"></script>
+    <script>
+        // Simplified HomePage class without service worker
+        class HomePage {
+            constructor() {
+                this.vocabularyManager = new VocabularyManager();
+                this.quizManager = new QuizManager(this.vocabularyManager);
+                this.init();
+            }
+
+            init() {
+                console.log('✅ HomePage initialized');
+                this.updateStats();
+                this.loadRecentActivity();
+                this.bindEvents();
+            }
+
+            bindEvents() {
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey && e.key === '/') {
+                        e.preventDefault();
+                        showShortcuts();
+                    }
+                    if (e.key === 'Escape') {
+                        closeModal('shortcutsModal');
+                        closeModal('aboutModal');
+                    }
+                });
+            }
+
+            updateStats() {
+                const stats = this.vocabularyManager.getStats();
+                const history = this.quizManager.getQuizHistory();
+
+                document.getElementById('totalWords').textContent = stats.totalWords;
+                document.getElementById('studiedWords').textContent = stats.studiedWords;
+                document.getElementById('quizCount').textContent = history.length;
+
+                if (history.length > 0) {
+                    const averageScore = Math.round(
+                        history.reduce((sum, result) => sum + result.percentage, 0) / history.length
+                    );
+                    document.getElementById('averageScore').textContent = averageScore + '%';
+                } else {
+                    document.getElementById('averageScore').textContent = '0%';
+                }
+            }
+
+            loadRecentActivity() {
+                const container = document.getElementById('recentActivity');
+                const words = this.vocabularyManager.getAllWords();
+                const recentWords = words.slice(-5).reverse();
+
+                if (recentWords.length === 0) {
+                    container.innerHTML = '<p class="no-activity">Chưa có hoạt động nào</p>';
+                    return;
+                }
+
+                container.innerHTML = recentWords.map(word => `
+                    <div class="activity-item">
+                        <span class="activity-word">${word.word}</span>
+                        <span class="activity-meaning">${word.meaning}</span>
+                        <span class="activity-time">Vừa thêm</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Global functions
+        function showShortcuts() {
+            document.getElementById('shortcutsModal').classList.add('show');
+        }
+
+        function showAbout() {
+            document.getElementById('aboutModal').classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function exportData() {
+            const vocabularyManager = new VocabularyManager();
+            const quizManager = new QuizManager(vocabularyManager);
+            
+            const data = {
+                words: vocabularyManager.getAllWords(),
+                quizHistory: quizManager.getQuizHistory(),
+                exportDate: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `vocabulary_backup_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            console.log('✅ Data exported successfully');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (data.words && Array.isArray(data.words)) {
+                        localStorage.setItem('vocabularyWords', JSON.stringify(data.words));
+                        
+                        if (data.quizHistory && Array.isArray(data.quizHistory)) {
+                            localStorage.setItem('quizHistory', JSON.stringify(data.quizHistory));
+                        }
+                        
+                        location.reload();
+                        console.log('✅ Data imported successfully');
+                    } else {
+                        console.error('❌ Invalid data format');
+                    }
+                } catch (error) {
+                    console.error('❌ Error importing data:', error);
+                }
+            };
+
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 DOM Content Loaded');
+            window.homePage = new HomePage();
+        });
+    </script>
+</body>
+
+</html>
